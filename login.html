@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="app.js" type="module"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container my-3">
+        
+        <div id="form-area">
+            <h2>สร้างบัญชี</h2>
+            <form id="register">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="ป้อนอีเมล" name="email" class="form-control">
+                </div>
+                 <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" placeholder="ป้อนรหัส" name="password" class="form-control">
+                </div>
+                 <div class="form-group">
+                   <button type="submit" class="btn btn-primary">ยืนยัน</button>
+                </div>
+            </form>
+        </div>  
+        <div id="profile">
+            <h2 id="Welcome">Welcome</h2>
+            <button id="logout" class="btn btn-success">ออกจากระบบ</button> 
+        </div>
+    </div>
+</body>
+</html>

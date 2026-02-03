@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CubeZone Shop</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js"></script>
+</head>
+
+<body>
+
+<div id="header"></div>
+
+<section class="hero-section text-white">
+  <div class="container">
+    <div class="row align-items-center">
+
+<div class="col-md-6 slide-in-left">
+  <h2 class="fw-bold mb-3">ยินดีต้อนรับสู่ CubeZone Shop</h2>
+  <p class="mb-4">ร้านจำหน่ายรูบิคคุณภาพดี หมุนลื่น</p>
+</div>
+
+
+      <div class="col-md-6 text-center">
+        <img src="" class="img-fluid" alt="" style="max-width: 300px;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- สินค้าแนะนำ -->
+<section class="container my-5">
+
+  <h4 class="text-center mb-4">สินค้าแนะนำ</h4>
+
+  <div class="row g-4" id="featured-products"></div>
+
+  <div class="text-end mt-4">
+    <a href="shop.html" class="btn btn-outline-warning fw-bold">
+      ดูสินค้าทั้งหมด →
+    </a>
+  </div>
+
+</section>
+
+
+<div id="footer"></div>
+
+<script src="toggle.js"></script>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="auth.js"></script>
+
+<script>
+  // โหลดสินค้าแนะนำ (เลือกจาก isFeatured)
+  document.addEventListener("DOMContentLoaded", () => {
+    const box = document.getElementById("featured-products");
+
+    //  ดึงสินค้าทั้งหมด 
+    const all = (window.getAllProducts ? window.getAllProducts() : (window.products || []));
+
+    // เลือกสินค้า
+    const featured = all.filter(p => p.isFeatured).slice(0, 4);
+
+    featured.forEach(item => {
+      box.innerHTML += `
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="card product-card text-center shadow-sm">
+            <img src="${item.image}" class="card-img-top" alt="${item.name}">
+            <div class="card-body">
+              <h6 class="card-title">${item.name}</h6>
+              <p class="card-text text-muted">${item.price} บาท</p>
+
+              <a href="product.html?id=${item.id}" class="btn btn-outline-danger mb-2">ดูรายละเอียด</a>
+
+              <button onclick="addToCart(${item.id})" class="btn btn-outline-success">
+                เพิ่มลงตะกร้า
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  });
+</script>
+
+
+</body>
+</html>
